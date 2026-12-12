@@ -114,7 +114,7 @@ int main()
     }
 
     //Set up the variables
-    int choice = 0;
+    int choice = 0, choice2 = 0;
     int image_index = 0;
 
     //Print a welcoming messgae
@@ -128,7 +128,7 @@ int main()
         cout << endl << "Current Photo Index: " << image_index << endl;
         for (int i = 0; i < 30; i++) cout << "-";
         cout << endl << "[1] Analyze Photo\n[2] Next Photo\n[3] Previous Photo" << endl;
-        cout << "[4] Print IDs\n[5] Find photo by ID (coming soon)\n[6] Exit" << endl;
+        cout << "[4] Print IDs\n[5] Find photo by ID\n[6] Exit" << endl;
         //Prompt the user to enter a choice
         cout << "Choice --> ";
         cin >> choice;
@@ -203,7 +203,19 @@ int main()
             }
             case 5: //Find Photo by ID
             {
+                //Ask the user to search up the value
+                cout << "Which photo ID would you like to search up?\nChoice --> ";
+                cin >> choice2;
+                cin.ignore(1000, 10);
 
+                //Use .find() to find the hash table value
+                auto it = idList.find(choice2);
+
+                //Go through the whole hash table to find the value
+                if (it != idList.end())
+                    cout << "Photo " << it->second.getName() << " found at ID " << it->first << "." << endl;
+                else //Otherwise print a message that it has not been found.
+                    cout << "No photo of this ID has been found." << endl;
                 break;
             }
         }
