@@ -128,7 +128,7 @@ int main()
         cout << endl << "Current Photo Index: " << image_index << endl;
         for (int i = 0; i < 30; i++) cout << "-";
         cout << endl << "[1] Analyze Photo\n[2] Next Photo\n[3] Previous Photo" << endl;
-        cout << "[4] Print IDs (coming soon)\n[5] Find photo by ID (coming soon)\n[6] Exit" << endl;
+        cout << "[4] Print IDs\n[5] Find photo by ID (coming soon)\n[6] Exit" << endl;
         //Prompt the user to enter a choice
         cout << "Choice --> ";
         cin >> choice;
@@ -191,6 +191,19 @@ int main()
             }
             case 4: //Search IDs
             {
+                //Print a confirmation message
+                cout << "Photo IDs:" << endl;
+                for (int i = 0; i < 25; i++) cout << "-";
+                cout << endl;
+
+                //Then use a ranged loop to traverse through the entire hash table list
+                for (auto &p : idList)
+                    cout << p.second.getName() << " - ID: " << p.first << endl;
+                break;
+            }
+            case 5: //Find Photo by ID
+            {
+
                 break;
             }
         }
